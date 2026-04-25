@@ -1,7 +1,9 @@
 package com.hm.editor.adminservice.app.console;
 
 import com.hm.editor.adminservice.domain.console.gateway.FolderManagerGateway;
+import com.hm.editor.adminservice.domain.console.gateway.FolderTemplateGateway;
 import com.hm.editor.adminservice.domain.console.model.EmrBaseFolder;
+import com.hm.editor.adminservice.domain.console.model.EmrBaseTemplate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -19,9 +21,19 @@ public class FolderManagerAppService {
     @Autowired
     FolderManagerGateway folderManagerGateway;
 
+    @Autowired
+    FolderTemplateGateway folderTemplateGateway;
+
     public List<EmrBaseFolder> findAll(String folderName) {
         List<EmrBaseFolder> baseFolders = folderManagerGateway.findAll(folderName);
         baseFolders.forEach(EmrBaseFolder::initIDStr);
+        for (EmrBaseFolder folder : baseFolders) {
+            if (folder.get_id() != null) {
+                List<EmrBaseTemplate> templates = folderTemplateGateway.findByFolderId(folder.get_id());
+                templates.forEach(EmrBaseTemplate::initIDStr);
+                folder.setTemplates(templates);
+            }
+        }
         return baseFolders;
     }
 

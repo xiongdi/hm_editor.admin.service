@@ -49,6 +49,7 @@ public class FolderTemplateAppService {
         String name = emrBaseTemplate.getTemplateName();
 
         String msg = "";
+
         String idStr;
         if (emrBaseTemplate.get_id() == null) {
             idStr = FolderUtils.uuid(24);

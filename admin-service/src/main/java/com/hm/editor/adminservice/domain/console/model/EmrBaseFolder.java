@@ -2,8 +2,10 @@ package com.hm.editor.adminservice.domain.console.model;
 
 import java.io.Serializable;
 import java.util.Date;
+import java.util.List;
 import org.bson.types.ObjectId;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.Transient;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 /**
@@ -24,6 +26,10 @@ public class EmrBaseFolder implements Serializable {
     private Date createTime;
     private String status;
     private String remark;
+
+    /** 该目录下的模板列表（仅用于接口返回，不持久化） */
+    @Transient
+    private List<EmrBaseTemplate> templates;
 
     public ObjectId get_id() {
         return _id;
@@ -79,6 +85,14 @@ public class EmrBaseFolder implements Serializable {
 
     public void setRemark(String remark) {
         this.remark = remark;
+    }
+
+    public List<EmrBaseTemplate> getTemplates() {
+        return templates;
+    }
+
+    public void setTemplates(List<EmrBaseTemplate> templates) {
+        this.templates = templates;
     }
 
     @Override
